@@ -113,19 +113,18 @@ class DBRepository:
                 DELETE FROM profiles WHERE name = ?
                 """
         
-        # check protected tables
-        if profile_name.startswith("sqlite_") or profile_name == "inventory":
+        if profile_name == "default":
             raise ValueError(f"Cannot delete table: {profile_name}")
 
-        # check if table dropped is current table and switch to default if true
+        # switch to default table if current table is deleted
         if profile_name == self.profile:
-            self.profile = "inventory"
+            self.profile = "default"
 
         with sqlite3.connect(self._db) as conn:
             c = conn.cursor()
             c.execute(query, (profile_name))
 
-        self._profiles = self.show_all_profiles()
+        self._profiles = self.show_all_profiles() # update profiles
         
     def show_all_profiles(self):
         with sqlite3.connect(self._db) as conn:
