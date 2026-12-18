@@ -1,8 +1,11 @@
 import sys
 from tui.interface import run_tui
-from gui.interface import run_gui
+from gui.app import App
+from db.db_repo import DBRepository
 
 # TODO: use sysargs to choose between gui and tui
 
 if __name__ == "__main__":
-    run_tui()
+    app = App()
+    db_m = DBRepository()
+    app.mainloop()
