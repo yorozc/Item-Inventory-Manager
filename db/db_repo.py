@@ -23,7 +23,6 @@ class DBRepository:
 
             item.id = c.lastrowid
 
-    # TODO: use LIKE instead of id
     def del_from_db(self, id: int):
         query = f"""
                 DELETE FROM inventory WHERE id = ?;
@@ -35,7 +34,6 @@ class DBRepository:
             if cursor.rowcount == 0:
                 raise Exception(f"Item with id {id} does not exist.")
 
-    # TODO: use like instead of id
     def edit_item(self, column: str, value: str, id: int):
 
         if column not in self._columns:
@@ -51,7 +49,6 @@ class DBRepository:
             c = conn.cursor()
             c.execute(query, (value, id))
 
-    # TODO:  use LIKE instead of id
     def get_item(self, id: int):
         query = f"""
                 SELECT * FROM inventory WHERE id = ?;
